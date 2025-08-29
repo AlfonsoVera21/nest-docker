@@ -13,6 +13,8 @@ import { AuthModule } from './auth/auth.module';
 import { UsersModule } from './users/users.module';
 import { MachinesModule } from './machines/machines.module';
 import { RentalsModule } from './rentals/rentals.module';
+import { KafkaModule } from './kafka/kafka.module';
+import { AppListener } from './app.listener';
 
 @Module({
   imports: [
@@ -36,8 +38,9 @@ import { RentalsModule } from './rentals/rentals.module';
     UsersModule,
     MachinesModule,
     RentalsModule,
+    KafkaModule,
   ],
-  controllers: [AppController],
+  controllers: [AppController, AppListener],
   providers: [AppService],
 })
 export class AppModule {}
