@@ -19,4 +19,9 @@ export class AuthController {
         return this.authService.validateOAuthLogin(req.user.email, req.user.name);
 
     }
+
+    @Get('send')
+    async sendEvent() {
+        return this.authService.sendTestEvent();
+    }
 }
